@@ -18,187 +18,73 @@
       --nav-h: 64px;
     }
 
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    *, *::before, *::after { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     html { scroll-behavior: smooth; }
     body { margin: 0; background: var(--bg); color: var(--text); }
 
-    /* Menu fixo no topo */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      height: var(--nav-h);
-      background: rgba(14, 16, 20, 0.92);
-      backdrop-filter: blur(10px);
+      position: sticky; top: 0; z-index: 100; height: var(--nav-h);
+      background: rgba(14, 16, 20, 0.92); backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 1060px;
-      height: 100%;
-      margin: 0 auto;
-      padding: 0 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      max-width: 1060px; height: 100%; margin: 0 auto; padding: 0 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 700;
-      font-size: 15px;
-      white-space: nowrap;
-      flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+      color: var(--text); font-weight: 700; font-size: 15px; white-space: nowrap; flex-shrink: 0;
     }
     .brand svg { width: 30px; height: 30px; flex-shrink: 0; }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      position: relative;
-    }
-
-    /* Lupa + busca expansível */
     .search-box {
-      display: flex;
-      align-items: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      height: 38px;
-      padding: 0 6px 0 10px;
-      transition: width 0.2s ease, border-color 0.2s ease;
-      width: 38px;
-      overflow: hidden;
+      display: flex; align-items: center; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 999px; height: 38px;
+      padding: 0 6px 0 10px; transition: width 0.2s ease, border-color 0.2s ease;
+      width: 38px; overflow: hidden;
     }
-    .search-box.open {
-      width: 240px;
-      border-color: var(--accent);
-    }
-    .search-btn {
-      background: none;
-      border: none;
-      color: var(--text);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      padding: 0;
-      flex-shrink: 0;
-    }
-    .search-input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--text);
-      font-size: 13.5px;
-      padding: 0 8px;
-      display: none;
-    }
+    .search-box.open { width: 240px; border-color: var(--accent); }
+    .search-btn { background: none; border: none; color: var(--text); cursor: pointer; display: grid; place-items: center; padding: 0; }
+    .search-input { width: 100%; background: transparent; border: none; outline: none; color: var(--text); font-size: 13.5px; padding: 0 8px; display: none; }
     .search-box.open .search-input { display: block; }
-    .clear-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 14px;
-      padding: 0 4px;
-      display: none;
-    }
+    .clear-btn { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 14px; padding: 0 4px; display: none; }
     .search-box.open.has-value .clear-btn { display: block; }
 
-    /* Conteúdo principal */
     .wrap { max-width: 1060px; margin: 0 auto; padding: 22px 18px 36px; }
     header { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
     header h1 { margin: 0; font-size: clamp(22px, 4vw, 30px); }
     header p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
 
-    /* Seção de produtos + menu suspenso de categorias no hover */
     .products-section { scroll-margin-top: calc(var(--nav-h) + 16px); }
-    .section-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
+    .section-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
     .section-title { margin: 0; font-size: 18px; }
 
     .cat-dropdown { position: relative; display: inline-block; }
     .cat-trigger {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px;
+      border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-size: 13.5px; font-weight: 600; cursor: pointer;
     }
     .cat-menu {
-      position: absolute;
-      top: calc(100% + 8px);
-      left: 0;
-      min-width: 230px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 6px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
-      display: none;
-      z-index: 50;
+      position: absolute; top: calc(100% + 8px); left: 0; min-width: 230px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 6px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45); display: none; z-index: 50;
     }
-    .cat-menu::before {
-      content: "";
-      position: absolute;
-      top: -6px;
-      left: 22px;
-      width: 10px;
-      height: 10px;
-      background: var(--surface-2);
-      border-left: 1px solid var(--border);
-      border-top: 1px solid var(--border);
-      transform: rotate(45deg);
-    }
-    .cat-dropdown:hover .cat-menu,
     .cat-dropdown.open .cat-menu { display: block; }
     .cat-item {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 13.5px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      width: 100%; text-align: left; background: transparent; border: none; color: var(--text);
+      padding: 9px 12px; border-radius: 8px; font-size: 13.5px; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
     }
-    .cat-item:hover,
-    .cat-item.active { background: rgba(34, 197, 94, 0.14); color: var(--tag-text); font-weight: 600; }
+    .cat-item:hover, .cat-item.active { background: rgba(34, 197, 94, 0.14); color: var(--tag-text); font-weight: 600; }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      overflow: hidden; display: flex; flex-direction: column;
-    }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
     .media { position: relative; background: #1c2029; }
     .media img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
     .badge {
-      position: absolute; top: 10px; left: 10px;
-      background: var(--tag-bg); color: var(--tag-text); border: 1px solid rgba(34,197,94,.35);
-      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
-      backdrop-filter: blur(6px);
+      position: absolute; top: 10px; left: 10px; background: var(--tag-bg); color: var(--tag-text);
+      border: 1px solid rgba(34, 197, 94, 0.35); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
     }
     .body { padding: 15px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .meta { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
@@ -207,33 +93,14 @@
     .specs { margin: 2px 0 0; padding-left: 16px; color: var(--muted); font-size: 12.5px; display: grid; gap: 3px; }
     .trust { margin-top: auto; padding-top: 8px; font-size: 11.5px; color: var(--muted); border-top: 1px solid rgba(255,255,255,.06); }
     .cta {
-      display: block; text-align: center; text-decoration: none;
-      background: var(--accent); color: #07130b; font-weight: 700; font-size: 14px;
-      padding: 11px; border-radius: 10px; margin-top: 6px;
+      display: block; text-align: center; text-decoration: none; background: var(--accent);
+      color: #07130b; font-weight: 700; font-size: 14px; padding: 11px; border-radius: 10px; margin-top: 6px;
     }
-    .empty {
-      grid-column: 1 / -1;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-      padding: 28px;
-      text-align: center;
-      color: var(--muted);
-    }
+    .empty { grid-column: 1 / -1; background: var(--surface); border: 1px dashed var(--border); border-radius: 14px; padding: 28px; text-align: center; color: var(--muted); }
     footer { margin-top: 28px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 
-    /* Adaptação para celular */
     @media (max-width: 640px) {
-      .brand-text { font-size: 14px; }
-      .search-box.open {
-        position: fixed;
-        left: 12px;
-        right: 12px;
-        top: 13px;
-        width: auto;
-        z-index: 120;
-        background: var(--surface-2);
-      }
+      .search-box.open { position: fixed; left: 12px; right: 12px; top: 13px; width: auto; z-index: 120; background: var(--surface-2); }
       .grid { grid-template-columns: 1fr; }
       .cat-dropdown, .cat-trigger { width: 100%; justify-content: space-between; }
       .cat-menu { width: 100%; }
@@ -249,26 +116,18 @@
           <path d="M10 13h16M13 18h10M15 23h6" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round" />
           <circle cx="26" cy="24" r="3.5" fill="#86efac" />
         </svg>
-        <span class="brand-text">Tech &amp; Achados</span>
+        <span>Tech &amp; Achados</span>
       </a>
 
-      <div class="nav-actions">
-        <div class="search-box" id="searchBox">
-          <button class="search-btn" id="searchBtn" type="button" aria-label="Buscar produto">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="11" cy="11" r="7" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" stroke-linecap="round" />
-            </svg>
-          </button>
-          <input
-            class="search-input"
-            id="searchInput"
-            type="search"
-            placeholder="Buscar produto..."
-            aria-label="Digite o nome do produto"
-          />
-          <button class="clear-btn" id="clearSearch" type="button" aria-label="Limpar busca">✕</button>
-        </div>
+      <div class="search-box" id="searchBox">
+        <button class="search-btn" id="searchBtn" type="button" aria-label="Buscar produto">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" stroke-linecap="round" />
+          </svg>
+        </button>
+        <input class="search-input" id="searchInput" type="search" placeholder="Buscar produto..." aria-label="Digite o nome do produto" />
+        <button class="clear-btn" id="clearSearch" type="button" aria-label="Limpar busca">✕</button>
       </div>
     </div>
   </nav>
@@ -276,13 +135,12 @@
   <div class="wrap" id="top">
     <header>
       <h1>Curadoria Tech &amp; Achados</h1>
-      <p>Seleção objetiva para quem vem do Instagram/TikTok. Links de afiliado: posso receber comissão sem custo extra para você.</p>
+      <p>Seleção objetiva para quem vem do Instagram/TikTok. Como associado da Amazon e parceiro de outras lojas, posso receber comissão sem custo extra para você.</p>
     </header>
 
     <section class="products-section" id="produtos" aria-label="Seção de produtos">
       <div class="section-bar">
         <h2 class="section-title">Produtos</h2>
-
         <div class="cat-dropdown" id="catDropdown">
           <button class="cat-trigger" id="catTrigger" type="button" aria-expanded="false">
             <span id="catLabel">Categorias: Todos</span>
@@ -291,29 +149,23 @@
           <div class="cat-menu" id="catMenu" role="menu"></div>
         </div>
       </div>
-
       <div class="grid" id="grid"></div>
     </section>
 
     <footer>
-      Preços, cupons, frete e estoque são definidos e atualizados diretamente na loja parceira. HTTPS ativo.
+      Como associado da Amazon, ganho com compras qualificadas. Preços, cupons, frete e estoque são definidos e atualizados diretamente na loja parceira.
     </footer>
   </div>
 
   <script>
-    const UTM = "utm_source=social&utm_medium=vitrine";
     const CATEGORIAS_BASE = [
-      "Todos",
-      "Tecnologia",
-      "Setup",
-      "Casa e Móveis",
-      "Eletrodomésticos",
-      "Esportes e Fitness",
-      "Ferramentas",
-      "Beleza e Cuidado Pessoal",
-      "Moda",
-      "Pet Shop"
+      "Todos", "Tecnologia", "Setup", "Casa e Móveis", "Eletrodomésticos",
+      "Esportes e Fitness", "Ferramentas", "Beleza e Cuidado Pessoal", "Moda", "Pet Shop"
     ];
+
+    const placeholderSvg = (label) =>
+      "data:image/svg+xml;charset=UTF-8," +
+      encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480"><rect width="100%" height="100%" fill="#1c2029"/><text x="50%" y="50%" fill="#9aa3b2" font-size="24" font-family="sans-serif" dominant-baseline="middle" text-anchor="middle">${label}</text></svg>`);
 
     const PRODUTOS = [
       {
@@ -325,8 +177,9 @@
         veredito: "Alivia o punho em jornadas longas sem depender de software pesado.",
         specs: ["DPI ajustável", "Cliques mais discretos", "Compatível Windows/macOS"],
         risco: "Garantia e devolução conforme política da Amazon.",
-        foto: "https://via.placeholder.com/640x480?text=Mouse+Ergonomico",
-        url: "https://exemplo.com/afiliado-1"
+        foto: placeholderSvg("Mouse Ergonomico"),
+        url: "https://www.amazon.com.br/",
+        appendUtm: false
       },
       {
         nome: "Suporte Articulado de Mesa",
@@ -337,26 +190,31 @@
         veredito: "Libera espaço útil na bancada e melhora a altura do monitor.",
         specs: ["Ajuste de inclinação", "Canaleta para cabos", "Fixação por morsa"],
         risco: "Verifique padrão VESA e estoque no anúncio.",
-        foto: "https://via.placeholder.com/640x480?text=Suporte+Monitor",
-        url: "https://exemplo.com/afiliado-2"
-      },
-      {
-        nome: "Organizador de Cabos Magnético",
-        categoria: "Casa e Móveis",
-        loja: "Shopee",
-        seloFactual: "Adesivo 3M",
-        badge: "Cupom no app",
-        veredito: "Evita que cabos de carregador caiam atrás da mesa ou cama.",
-        specs: ["Base magnética", "Fácil remoção", "Kit com 3 unidades"],
-        risco: "Confira superfície antes de fixar.",
-        foto: "https://via.placeholder.com/640x480?text=Organizador+Cabos",
-        url: "https://exemplo.com/afiliado-3"
+        foto: placeholderSvg("Suporte Monitor"),
+        url: "https://www.mercadolivre.com.br/",
+        appendUtm: true
       }
     ];
 
-    const addUtm = (url) => url + (url.includes("?") ? "&" : "?") + UTM;
-    const categorias = [...new Set([...CATEGORIAS_BASE, ...PRODUTOS.map(p => p.categoria)])];
+    const escapeHtml = (v) => String(v ?? "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
+    const safeHref = (url, appendUtm) => {
+      try {
+        const parsed = new URL(url);
+        if (!["https:", "http:"].includes(parsed.protocol)) return "#";
+        if (appendUtm) {
+          parsed.searchParams.set("utm_source", "social");
+          parsed.searchParams.set("utm_medium", "vitrine");
+        }
+        return parsed.toString();
+      } catch {
+        return "#";
+      }
+    };
+
+    const categorias = [...new Set([...CATEGORIAS_BASE, ...PRODUTOS.map(p => p.categoria)])];
     let categoriaAtiva = "Todos";
     let termoBusca = "";
 
@@ -370,17 +228,9 @@
     const catLabel = document.getElementById("catLabel");
     const gridEl = document.getElementById("grid");
 
-    function abrirBusca() {
+    searchBtn.addEventListener("click", () => {
       searchBox.classList.add("open");
       setTimeout(() => searchInput.focus(), 40);
-    }
-
-    searchBtn.addEventListener("click", () => {
-      if (!searchBox.classList.contains("open")) {
-        abrirBusca();
-      } else {
-        searchInput.focus();
-      }
     });
 
     searchInput.addEventListener("input", (e) => {
@@ -397,7 +247,6 @@
       renderGrid();
     });
 
-    // Suporte a toque no mobile para o menu suspenso de categorias
     catTrigger.addEventListener("click", (e) => {
       e.stopPropagation();
       const isOpen = catDropdown.classList.toggle("open");
@@ -416,31 +265,22 @@
 
     function renderCategorias() {
       catLabel.textContent = `Categorias: ${categoriaAtiva}`;
-      catMenu.innerHTML = categorias.map(cat => {
-        const count = cat === "Todos"
-          ? PRODUTOS.length
-          : PRODUTOS.filter(p => p.categoria === cat).length;
-        return `
-          <button
-            type="button"
-            role="menuitem"
-            class="cat-item ${cat === categoriaAtiva ? "active" : ""}"
-            data-cat="${cat}"
-          >
-            <span>${cat}</span>
-            <span>${count}</span>
-          </button>
-        `;
-      }).join("");
-
-      catMenu.querySelectorAll(".cat-item").forEach(btn => {
+      catMenu.innerHTML = "";
+      categorias.forEach(cat => {
+        const count = cat === "Todos" ? PRODUTOS.length : PRODUTOS.filter(p => p.categoria === cat).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("role", "menuitem");
+        btn.className = `cat-item ${cat === categoriaAtiva ? "active" : ""}`;
+        btn.innerHTML = `<span>${escapeHtml(cat)}</span><span>${count}</span>`;
         btn.addEventListener("click", () => {
-          categoriaAtiva = btn.dataset.cat;
+          categoriaAtiva = cat;
           catDropdown.classList.remove("open");
           catTrigger.setAttribute("aria-expanded", "false");
           renderCategorias();
           renderGrid();
         });
+        catMenu.appendChild(btn);
       });
     }
 
@@ -448,8 +288,7 @@
       const filtrados = PRODUTOS.filter(p => {
         const matchCat = categoriaAtiva === "Todos" || p.categoria === categoriaAtiva;
         const alvo = `${p.nome} ${p.categoria} ${p.loja} ${p.veredito} ${p.specs.join(" ")}`.toLowerCase();
-        const matchBusca = !termoBusca || alvo.includes(termoBusca);
-        return matchCat && matchBusca;
+        return matchCat && (!termoBusca || alvo.includes(termoBusca));
       });
 
       if (!filtrados.length) {
@@ -460,19 +299,19 @@
       gridEl.innerHTML = filtrados.map(p => `
         <article class="card">
           <div class="media">
-            <img src="${p.foto}" alt="${p.nome}" loading="lazy" />
-            ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
+            <img src="${escapeHtml(p.foto)}" alt="${escapeHtml(p.nome)}" loading="lazy" />
+            ${p.badge ? `<span class="badge">${escapeHtml(p.badge)}</span>` : ""}
           </div>
           <div class="body">
             <div class="meta">
-              <span>${p.categoria} · ${p.loja}</span>
-              <span>${p.seloFactual}</span>
+              <span>${escapeHtml(p.categoria)} · ${escapeHtml(p.loja)}</span>
+              <span>${escapeHtml(p.seloFactual)}</span>
             </div>
-            <h3 class="title">${p.nome}</h3>
-            <p class="verdict">${p.veredito}</p>
-            <ul class="specs">${p.specs.map(s => `<li>${s}</li>`).join("")}</ul>
-            <div class="trust">${p.risco}</div>
-            <a class="cta" href="${addUtm(p.url)}" target="_blank" rel="nofollow sponsored noopener">Ver na loja</a>
+            <h3 class="title">${escapeHtml(p.nome)}</h3>
+            <p class="verdict">${escapeHtml(p.veredito)}</p>
+            <ul class="specs">${p.specs.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
+            <div class="trust">${escapeHtml(p.risco)}</div>
+            <a class="cta" href="${escapeHtml(safeHref(p.url, p.appendUtm))}" target="_blank" rel="nofollow sponsored noopener">Ver na loja</a>
           </div>
         </article>
       `).join("");
