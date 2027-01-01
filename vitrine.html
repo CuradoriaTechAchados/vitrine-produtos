@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curadoria Tech &amp; Achados — Vitrine</title>
+  <style>
+    :root {
+      --bg: #0e1014;
+      --surface: #161920;
+      --surface-2: #1d222c;
+      --border: #262c38;
+      --text: #f3f4f6;
+      --muted: #9aa3b2;
+      --accent: #22c55e;
+      --tag-bg: rgba(34, 197, 94, 0.12);
+      --tag-text: #86efac;
+      --nav-h: 64px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 100; height: var(--nav-h);
+      background: rgba(14, 16, 20, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1060px; height: 100%; margin: 0 auto; padding: 0 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .nav-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+      color: var(--text); font-weight: 700; font-size: 15px; white-space: nowrap; flex-shrink: 0;
+    }
+    .brand svg { width: 30px; height: 30px; flex-shrink: 0; }
+
+    .back-home {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 11px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted); font-size: 12.5px; font-weight: 600;
+      text-decoration: none; white-space: nowrap;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .back-home:hover { border-color: var(--accent); color: var(--text); }
+
+    .search-box {
+      display: flex; align-items: center; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 999px; height: 38px;
+      padding: 0 6px 0 10px; transition: width 0.2s ease, border-color 0.2s ease;
+      width: 38px; overflow: hidden; flex-shrink: 0;
+    }
+    .search-box.open { width: 240px; border-color: var(--accent); }
+    .search-btn { background: none; border: none; color: var(--text); cursor: pointer; display: grid; place-items: center; padding: 0; }
+    .search-input { width: 100%; background: transparent; border: none; outline: none; color: var(--text); font-size: 13.5px; padding: 0 8px; display: none; }
+    .search-box.open .search-input { display: block; }
+    .clear-btn { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 14px; padding: 0 4px; display: none; }
+    .search-box.open.has-value .clear-btn { display: block; }
+
+    /* Layout principal */
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 22px 18px 36px; }
+    header { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+    header h1 { margin: 0; font-size: clamp(22px, 4vw, 30px); }
+    header p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+
+    .products-section { scroll-margin-top: calc(var(--nav-h) + 16px); }
+    .section-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .section-title { margin: 0; font-size: 18px; }
+
+    .filter-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cat-dropdown { position: relative; display: inline-block; }
+    .cat-trigger {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px;
+      border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-size: 13.5px; font-weight: 600; cursor: pointer;
+    }
+    .reset-cat-btn {
+      padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(34, 197, 94, 0.35);
+      background: var(--tag-bg); color: var(--tag-text); font-size: 12.5px; font-weight: 600;
+      cursor: pointer; display: none;
+    }
+    .reset-cat-btn.visible { display: inline-block; }
+
+    .cat-menu {
+      position: absolute; top: calc(100% + 8px); right: 0; min-width: 230px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 6px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45); display: none; z-index: 50;
+    }
+    .cat-dropdown.open .cat-menu { display: block; }
+    .cat-item {
+      width: 100%; text-align: left; background: transparent; border: none; color: var(--text);
+      padding: 9px 12px; border-radius: 8px; font-size: 13.5px; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .cat-item:hover, .cat-item.active { background: rgba(34, 197, 94, 0.14); color: var(--tag-text); font-weight: 600; }
+
+    /* Grid de produtos */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .media {
+      position: relative; background: #141820; aspect-ratio: 16/9;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px; border-bottom: 1px solid var(--border); color: var(--accent);
+    }
+    .media svg { width: 54px; height: 54px; }
+    .media-caption { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+    .badge {
+      position: absolute; top: 10px; left: 10px; background: var(--tag-bg); color: var(--tag-text);
+      border: 1px solid rgba(34, 197, 94, 0.35); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    }
+    .body { padding: 15px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .meta { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+    .title { margin: 0; font-size: 16px; line-height: 1.3; color: var(--text); }
+    .verdict { margin: 0; color: #d1d5db; font-size: 13.5px; line-height: 1.4; }
+    .specs { margin: 2px 0 0; padding-left: 16px; color: var(--muted); font-size: 12.5px; display: grid; gap: 3px; }
+    .trust { margin-top: auto; padding-top: 8px; font-size: 11.5px; color: var(--muted); border-top: 1px solid rgba(255,255,255,.06); }
+    .cta {
+      display: block; text-align: center; text-decoration: none; background: var(--accent);
+      color: #07130b; font-weight: 700; font-size: 14px; padding: 11px; border-radius: 10px; margin-top: 6px;
+    }
+    .empty { grid-column: 1 / -1; background: var(--surface); border: 1px dashed var(--border); border-radius: 14px; padding: 28px; text-align: center; color: var(--muted); }
+    footer { margin-top: 28px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+    /* Modal / Aba de Detalhes */
+    .modal-backdrop {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(7, 9, 13, 0.85); backdrop-filter: blur(8px);
+      z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-content {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 20px;
+      width: 100%; max-width: 580px; max-height: 85vh; overflow-y: auto;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column;
+      animation: modalIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes modalIn {
+      from { transform: translateY(12px) scale(0.97); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .modal-header {
+      padding: 16px 20px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; background: var(--surface-2); z-index: 10;
+    }
+    .modal-title { margin: 0; font-size: 16px; font-weight: 700; color: var(--text); max-width: 85%; }
+    .close-modal {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      border-radius: 50%; width: 32px; height: 32px; font-size: 18px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .close-modal:hover { background: var(--border); }
+    .modal-body { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+    .modal-icon-wrap {
+      background: #141820; border-radius: 12px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 6px; padding: 18px;
+      border: 1px solid var(--border); color: var(--accent);
+    }
+    .modal-icon-wrap svg { width: 56px; height: 56px; }
+    .modal-section-title { font-size: 13.5px; font-weight: 700; color: var(--tag-text); margin: 0 0 6px 0; text-transform: uppercase; letter-spacing: 0.5px; }
+    .modal-desc { margin: 0; font-size: 13.5px; line-height: 1.5; color: #d1d5db; }
+    .modal-specs-list { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--text); display: grid; gap: 6px; }
+    .modal-tech-table {
+      width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 4px;
+      border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+    }
+    .modal-tech-table tr { border-bottom: 1px solid var(--border); }
+    .modal-tech-table tr:last-child { border-bottom: none; }
+    .modal-tech-table td { padding: 8px 12px; }
+    .modal-tech-table td:first-child { font-weight: 600; color: var(--muted); width: 40%; background: rgba(255,255,255,0.02); }
+    .modal-tech-table td:last-child { color: var(--text); }
+    .modal-footer {
+      padding: 16px 20px; border-top: 1px solid var(--border);
+      position: sticky; bottom: 0; background: var(--surface-2); z-index: 10;
+    }
+    .modal-cta {
+      display: block; width: 100%; text-align: center; text-decoration: none;
+      background: var(--accent); color: #07130b; font-weight: 700; font-size: 15px;
+      padding: 13px; border-radius: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .search-box.open { position: fixed; left: 12px; right: 12px; top: 13px; width: auto; z-index: 120; background: var(--surface-2); }
+      .grid { grid-template-columns: 1fr; }
+      .filter-controls, .cat-dropdown, .cat-trigger { width: 100%; justify-content: space-between; }
+      .cat-menu { left: 0; right: auto; width: 100%; }
+      .modal-content { max-height: 90vh; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Navegação principal">
+    <div class="topbar-inner">
+      <div class="nav-left">
+        <a class="brand" href="./index.html" title="Voltar para o início">
+          <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#16261d" stroke="#22c55e" stroke-opacity="0.5" />
+            <path d="M10 13h16M13 18h10M15 23h6" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round" />
+            <circle cx="26" cy="24" r="3.5" fill="#86efac" />
+          </svg>
+          <span>Tech &amp; Achados</span>
+        </a>
+        <a class="back-home" href="./index.html">← Início</a>
+      </div>
+
+      <div class="search-box" id="searchBox">
+        <button class="search-btn" id="searchBtn" type="button" aria-label="Buscar produto">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" stroke-linecap="round" />
+          </svg>
+        </button>
+        <input class="search-input" id="searchInput" type="search" placeholder="Buscar produto..." aria-label="Digite o nome do produto" />
+        <button class="clear-btn" id="clearSearch" type="button" aria-label="Limpar busca">✕</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="wrap" id="top">
+    <header>
+      <h1>Curadoria Tech &amp; Achados</h1>
+      <p>Seleção objetiva para quem vem do Instagram/TikTok. Como associado da Amazon e parceiro de outras lojas, posso receber comissão sem custo extra para você.</p>
+    </header>
+
+    <section class="products-section" id="produtos" aria-label="Seção de produtos">
+      <div class="section-bar">
+        <h2 class="section-title">Produtos</h2>
+        <div class="filter-controls">
+          <button class="reset-cat-btn" id="resetCatBtn" type="button">Ver todos</button>
+          <div class="cat-dropdown" id="catDropdown">
+            <button class="cat-trigger" id="catTrigger" type="button" aria-expanded="false">
+              <span id="catLabel">Categorias: Todos</span>
+              <span aria-hidden="true">▾</span>
+            </button>
+            <div class="cat-menu" id="catMenu" role="menu"></div>
+          </div>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <footer>
+      Como associado da Amazon, ganho com compras qualificadas. Preços, cupons, frete e estoque são definidos e atualizados diretamente na loja parceira.
+    </footer>
+  </div>
+
+  <!-- Modal de Detalhes do Produto -->
+  <div class="modal-backdrop" id="productModal" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <button class="close-modal" id="closeModal" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <a class="modal-cta" id="modalCta" href="#" target="_blank" rel="nofollow sponsored noopener">Ver na loja</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ICONES_PRODUTO = {
+      speaker: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="14" r="3.5"/><circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none"/></svg>',
+      buds: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="4" width="14" height="16" rx="4"/><path d="M5 12h14"/></svg>',
+      watch: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="6" width="10" height="12" rx="2.5"/><path d="M9.5 6V3h5v3M9.5 18v3h5v-3"/></svg>',
+      surge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 5 13h6l-1 9 9-11h-6l0-9Z"/></svg>'
+    };
+
+    const CATEGORIAS_BASE = ["Todos", "Áudio", "Wearables", "Proteção Elétrica"];
+
+    const PRODUTOS = [
+      {
+        id: "i2go-soundgo",
+        nome: "Caixa de Som Bluetooth Essential Sound Go i2GO 10W RMS",
+        categoria: "Áudio",
+        loja: "Amazon",
+        seloFactual: "10W RMS · IPX4",
+        badge: "Melhor custo-benefício",
+        veredito: "Garante uma experiência sonora intensa com graves potentes de 45mm e bateria para até 8h.",
+        specs: [
+          "Bateria de até 8h (volume médio)",
+          "Resistência à água IPX4 (respingos, não mergulhar)",
+          "Conexão Bluetooth 5.0 + tecnologia TWS",
+          "Entradas: Micro-SD, USB (Pen Drive) e Auxiliar 3,5mm",
+          "Homologado pela ANATEL (161772211609)"
+        ],
+        detalhesTecnicos: [
+          ["Marca", "i2GO"],
+          ["Modelo", "PROOTH008 (i2GO PRO)"],
+          ["Potência", "10W (2 x 5W)"],
+          ["Drivers", "45mm"],
+          ["Bateria", "1200mAh"],
+          ["Certificação", "IPX4 (Resistente a respingos)"],
+          ["Itens Inclusos", "1 Caixa de Som, Cabo Micro-USB, Manual"],
+          ["Garantia", "1 ano contra defeitos de fabricação (i2GO)"]
+        ],
+        descricaoLonga: "A Caixa de Som Bluetooth Essential Sound Go i2GO possui 10W de potência RMS e alto-falantes potentes com drivers de 45mm, que garantem graves poderosos e dinâmicos com som nítido. Possui conexão Bluetooth 5.0, entrada para cartão Micro-SD, USB e cabo auxiliar 3,5mm, além de comandos de voz para assistente e tecnologia TWS para parear com outras caixas i2GO compatíveis.",
+        risco: "Garantia i2GO de 1 ano contra defeitos de fabricação com nota fiscal.",
+        icone: "speaker",
+        url: "https://link.amazon/B06Dym2g1"
+      },
+      {
+        id: "fone-kd780",
+        nome: "Fone de Ouvido Bluetooth Sem Fio TWS KD-780 com Estojo",
+        categoria: "Áudio",
+        loja: "Amazon",
+        seloFactual: "Bluetooth 5.4 · USB-C",
+        badge: "Achado da semana",
+        veredito: "Fone de ouvido intra-auricular Bluetooth 5.4 sem fio com microfone embutido e estojo de recarga.",
+        specs: [
+          "Bluetooth 5.4 estável e eficiente",
+          "Bateria do fone: até 4h de reprodução contínua",
+          "Estojo de carregamento de 250mAh (via USB-C)",
+          "Controles por toque (touch control)",
+          "Microfone integrado para chamadas"
+        ],
+        detalhesTecnicos: [
+          ["Marca", "Genérico"],
+          ["Modelo", "KD-780 (TWS)"],
+          ["Conectividade", "Bluetooth 5.4 (Alcance até 10m)"],
+          ["Estojo", "250mAh (Entrada USB-C)"],
+          ["Bateria Fone", "25mAh cada auricular (~4h de uso)"],
+          ["Impedância", "32 Ohms"],
+          ["Controle", "Por toque (Touch)"],
+          ["Garantia", "15 dias conforme anúncio"]
+        ],
+        descricaoLonga: "Fone de ouvido totalmente sem fio TWS KD-780 com conectividade Bluetooth 5.4 estável. Design intra-auricular ergonômico, áudio estéreo de alta fidelidade e isolamento passivo de ruído. Estojo de transporte compacto com bateria de 250mAh e carregamento via cabo USB Tipo-C incluído.",
+        risco: "Garantia de 15 dias; verifique avaliações e termos do vendedor na Amazon.",
+        icone: "buds",
+        url: "https://link.amazon/B0iJsT5sL"
+      },
+      {
+        id: "galaxy-fit3",
+        nome: "Smartwatch Samsung Galaxy Fit3 Display 1.6\" Grafite",
+        categoria: "Wearables",
+        loja: "Amazon",
+        seloFactual: "5ATM / IP68 · Até 13 dias",
+        badge: "Destaque Wearables",
+        veredito: "Design esportivo e ergonômico em alumínio com display colorido de 1.6\", monitoramento de sono e exercícios.",
+        specs: [
+          "Bateria de longa duração: até 13 dias de autonomia",
+          "Resistência à água 5ATM (até 50m) e poeira IP68",
+          "6 modalidades detectadas automaticamente + 101 programáveis",
+          "Controle avançado de sono, detecção de queda e Alerta SOS",
+          "Recebe e responde notificações de chamadas e mensagens no punho"
+        ],
+        detalhesTecnicos: [
+          ["Marca", "Samsung"],
+          ["Modelo", "SM-R390 (Galaxy Fit3)"],
+          ["Material da Caixa", "Alumínio"],
+          ["Resistência", "5ATM (50 metros) e IP68"],
+          ["Conectividade", "Bluetooth, Wi-Fi"],
+          ["Homologação ANATEL", "19830-23-01739"],
+          ["Itens Inclusos", "1x Galaxy Fit3, 1x Cabo carregador USB-C POGO, 1x Manual"],
+          ["Garantia", "12 meses com o fabricante"]
+        ],
+        descricaoLonga: "O Galaxy Fit3 possui design esportivo e ergonômico em alumínio, display colorido e interativo para monitoramento de exercícios e bem-estar, controle avançado da qualidade do sono, detecção de queda com Alerta SOS e integração para visualizar e responder notificações direto no punho.",
+        risco: "Garantia de 12 meses com o fabricante (Samsung).",
+        icone: "watch",
+        url: "https://link.amazon/B04rusJBc"
+      },
+      {
+        id: "iclamper-energia5",
+        nome: "Filtro de Linha CLAMPER iCLAMPER Energia 5 Tomadas 10A Bivolt",
+        categoria: "Proteção Elétrica",
+        loja: "Amazon",
+        seloFactual: "DPS Classe III · 5 tomadas",
+        badge: "Proteção de Setup",
+        veredito: "Dispositivo de Proteção contra Surtos (DPS) Classe III com filtro EMI/RFI e 5 tomadas espaçadas para plugues 90°.",
+        specs: [
+          "5 tomadas com espaçamento para plugues de 90° sem interferência",
+          "Proteção contra surtos elétricos (DPS Classe III) e sobrecorrente",
+          "Chave micro disjuntor com indicação luminosa (dispensa fusível)",
+          "Desconexão térmica em caso de sobreaquecimento",
+          "Filtro EMI/RFI para atenuação de ruídos eletromagnéticos"
+        ],
+        detalhesTecnicos: [
+          ["Marca", "CLAMPER"],
+          ["Modelo", "iCLAMPER Energia 5 (Transparente)"],
+          ["Tomadas", "5 tomadas (Padrão NBR 14136)"],
+          ["Tensão", "Bivolt (110V / 220V)"],
+          ["Corrente Máxima", "10 Amperes"],
+          ["Cabo", "1 metro"],
+          ["Proteções", "DPS Classe III, Térmica, Micro disjuntor, Filtro EMI/RFI"],
+          ["Garantia", "Consulte condições do anúncio e fabricante"]
+        ],
+        descricaoLonga: "Dispositivo de Proteção contra Surtos (DPS) Classe III para proteção de equipamentos eletrônicos conectados à rede elétrica. Permite conectar até 5 equipamentos com plugue de 90° sem interferência, conta com desconexão térmica, chave micro disjuntor rearmável e filtro EMI/RFI.",
+        risco: "Verifique o prazo de garantia e política de devolução diretamente no anúncio da Amazon.",
+        icone: "surge",
+        url: "https://link.amazon/B0guduw9o"
+      }
+    ];
+
+    const escapeHtml = (v) => String(v ?? "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+    const normalizarTexto = (v) => String(v ?? "")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+
+    const categorias = [...new Set([...CATEGORIAS_BASE, ...PRODUTOS.map(p => p.categoria)])];
+
+    // Lê ?cat=... vindo do index.html (aceita com ou sem acento, ex.: ?cat=Audio ou ?cat=Áudio)
+    function lerCategoriaDaUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const paramCat = params.get("cat");
+      if (!paramCat) return "Todos";
+      const alvo = normalizarTexto(paramCat);
+      const encontrada = categorias.find(c => normalizarTexto(c) === alvo);
+      return encontrada || "Todos";
+    }
+
+    let categoriaAtiva = lerCategoriaDaUrl();
+    let termoBusca = "";
+
+    const searchBox = document.getElementById("searchBox");
+    const searchBtn = document.getElementById("searchBtn");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearch = document.getElementById("clearSearch");
+    const catDropdown = document.getElementById("catDropdown");
+    const catTrigger = document.getElementById("catTrigger");
+    const catMenu = document.getElementById("catMenu");
+    const catLabel = document.getElementById("catLabel");
+    const resetCatBtn = document.getElementById("resetCatBtn");
+    const gridEl = document.getElementById("grid");
+
+    const modal = document.getElementById("productModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const modalCta = document.getElementById("modalCta");
+    const closeModal = document.getElementById("closeModal");
+
+    searchBtn.addEventListener("click", () => {
+      searchBox.classList.add("open");
+      setTimeout(() => searchInput.focus(), 40);
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      termoBusca = e.target.value.trim().toLowerCase();
+      searchBox.classList.toggle("has-value", termoBusca.length > 0);
+      renderGrid();
+    });
+
+    clearSearch.addEventListener("click", () => {
+      searchInput.value = "";
+      termoBusca = "";
+      searchBox.classList.remove("has-value");
+      searchInput.focus();
+      renderGrid();
+    });
+
+    resetCatBtn.addEventListener("click", () => {
+      categoriaAtiva = "Todos";
+      window.history.replaceState({}, "", "./vitrine.html");
+      renderCategorias();
+      renderGrid();
+    });
+
+    catTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = catDropdown.classList.toggle("open");
+      catTrigger.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!catDropdown.contains(e.target)) {
+        catDropdown.classList.remove("open");
+        catTrigger.setAttribute("aria-expanded", "false");
+      }
+      if (!searchBox.contains(e.target) && !termoBusca) {
+        searchBox.classList.remove("open");
+      }
+    });
+
+    function abrirModal(p) {
+      modalTitle.textContent = p.nome;
+      modalCta.href = p.url;
+
+      const specsLi = p.specs.map(s => `<li>${escapeHtml(s)}</li>`).join("");
+      const tableRows = p.detalhesTecnicos.map(([k, v]) => `
+        <tr>
+          <td>${escapeHtml(k)}</td>
+          <td>${escapeHtml(v)}</td>
+        </tr>
+      `).join("");
+
+      const svgIcon = ICONES_PRODUTO[p.icone] || ICONES_PRODUTO.speaker;
+
+      modalBody.innerHTML = `
+        <div class="modal-icon-wrap">
+          ${svgIcon}
+          <span class="media-caption">${escapeHtml(p.categoria)} · ${escapeHtml(p.seloFactual)}</span>
+        </div>
+        <div>
+          <h4 class="modal-section-title">Sobre o produto</h4>
+          <p class="modal-desc">${escapeHtml(p.descricaoLonga)}</p>
+        </div>
+        <div>
+          <h4 class="modal-section-title">Principais Características</h4>
+          <ul class="modal-specs-list">${specsLi}</ul>
+        </div>
+        <div>
+          <h4 class="modal-section-title">Especificações Técnicas</h4>
+          <table class="modal-tech-table">${tableRows}</table>
+        </div>
+        <div style="font-size: 11.5px; color: var(--muted); margin-top: 4px;">
+          <strong>Nota:</strong> ${escapeHtml(p.risco)}
+        </div>
+      `;
+
+      modal.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+
+    function fecharModal() {
+      modal.classList.remove("active");
+      document.body.style.overflow = "";
+    }
+
+    closeModal.addEventListener("click", fecharModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) fecharModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("active")) fecharModal();
+    });
+
+    function renderCategorias() {
+      catLabel.textContent = `Categorias: ${categoriaAtiva}`;
+      resetCatBtn.classList.toggle("visible", categoriaAtiva !== "Todos");
+      catMenu.innerHTML = "";
+      categorias.forEach(cat => {
+        const count = cat === "Todos" ? PRODUTOS.length : PRODUTOS.filter(p => p.categoria === cat).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("role", "menuitem");
+        btn.className = `cat-item ${cat === categoriaAtiva ? "active" : ""}`;
+        btn.innerHTML = `<span>${escapeHtml(cat)}</span><span>${count}</span>`;
+        btn.addEventListener("click", () => {
+          categoriaAtiva = cat;
+          catDropdown.classList.remove("open");
+          catTrigger.setAttribute("aria-expanded", "false");
+          renderCategorias();
+          renderGrid();
+        });
+        catMenu.appendChild(btn);
+      });
+    }
+
+    function renderGrid() {
+      const filtrados = PRODUTOS.filter(p => {
+        const matchCat = categoriaAtiva === "Todos" || p.categoria === categoriaAtiva;
+        const alvo = `${p.nome} ${p.categoria} ${p.loja} ${p.veredito} ${p.specs.join(" ")}`.toLowerCase();
+        return matchCat && (!termoBusca || alvo.includes(termoBusca));
+      });
+
+      if (!filtrados.length) {
+        gridEl.innerHTML = `<div class="empty">Nenhum produto encontrado para o filtro ou busca atual.</div>`;
+        return;
+      }
+
+      gridEl.innerHTML = "";
+      filtrados.forEach(p => {
+        const svgIcon = ICONES_PRODUTO[p.icone] || ICONES_PRODUTO.speaker;
+        const article = document.createElement("article");
+        article.className = "card";
+        article.innerHTML = `
+          <div class="media">
+            ${svgIcon}
+            <span class="media-caption">${escapeHtml(p.seloFactual)}</span>
+            ${p.badge ? `<span class="badge">${escapeHtml(p.badge)}</span>` : ""}
+          </div>
+          <div class="body">
+            <div class="meta">
+              <span>${escapeHtml(p.categoria)} · ${escapeHtml(p.loja)}</span>
+              <span>${escapeHtml(p.seloFactual)}</span>
+            </div>
+            <h3 class="title">${escapeHtml(p.nome)}</h3>
+            <p class="verdict">${escapeHtml(p.veredito)}</p>
+            <ul class="specs">${p.specs.slice(0, 3).map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
+            <div class="trust">${escapeHtml(p.risco)}</div>
+            <a class="cta" href="${escapeHtml(p.url)}" target="_blank" rel="nofollow sponsored noopener" onclick="event.stopPropagation();">Ver na loja</a>
+          </div>
+        `;
+        article.addEventListener("click", () => abrirModal(p));
+        gridEl.appendChild(article);
+      });
+    }
+
+    renderCategorias();
+    renderGrid();
+  </script>
+</body>
+</html>

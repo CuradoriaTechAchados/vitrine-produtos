@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Curadoria Tech &amp; Achados</title>
+  <title>Curadoria Tech &amp; Achados — Links</title>
   <style>
     :root {
       --bg: #0e1014;
@@ -15,386 +15,549 @@
       --accent: #22c55e;
       --tag-bg: rgba(34, 197, 94, 0.12);
       --tag-text: #86efac;
-      --nav-h: 64px;
     }
 
-    *, *::before, *::after { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
 
-    /* Topbar */
-    .topbar {
-      position: sticky; top: 0; z-index: 100; height: var(--nav-h);
-      background: rgba(14, 16, 20, 0.92); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
     }
-    .topbar-inner {
-      max-width: 1060px; height: 100%; margin: 0 auto; padding: 0 18px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .brand {
-      display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
-      color: var(--text); font-weight: 700; font-size: 15px; white-space: nowrap; flex-shrink: 0;
-    }
-    .brand svg { width: 30px; height: 30px; flex-shrink: 0; }
 
-    .search-box {
-      display: flex; align-items: center; background: var(--surface);
-      border: 1px solid var(--border); border-radius: 999px; height: 38px;
-      padding: 0 6px 0 10px; transition: width 0.2s ease, border-color 0.2s ease;
-      width: 38px; overflow: hidden;
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 40px 18px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
     }
-    .search-box.open { width: 240px; border-color: var(--accent); }
-    .search-btn { background: none; border: none; color: var(--text); cursor: pointer; display: grid; place-items: center; padding: 0; }
-    .search-input { width: 100%; background: transparent; border: none; outline: none; color: var(--text); font-size: 13.5px; padding: 0 8px; display: none; }
-    .search-box.open .search-input { display: block; }
-    .clear-btn { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 14px; padding: 0 4px; display: none; }
-    .search-box.open.has-value .clear-btn { display: block; }
 
-    /* Layout principal */
-    .wrap { max-width: 1060px; margin: 0 auto; padding: 22px 18px 36px; }
-    header { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
-    header h1 { margin: 0; font-size: clamp(22px, 4vw, 30px); }
-    header p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+    .profile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
 
-    .products-section { scroll-margin-top: calc(var(--nav-h) + 16px); }
-    .section-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
-    .section-title { margin: 0; font-size: 18px; }
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      display: grid;
+      place-items: center;
+    }
 
-    .cat-dropdown { position: relative; display: inline-block; }
-    .cat-trigger {
-      display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px;
-      border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
-      color: var(--text); font-size: 13.5px; font-weight: 600; cursor: pointer;
+    .profile h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.25;
     }
-    .cat-menu {
-      position: absolute; top: calc(100% + 8px); left: 0; min-width: 230px;
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
-      padding: 6px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45); display: none; z-index: 50;
-    }
-    .cat-dropdown.open .cat-menu { display: block; }
-    .cat-item {
-      width: 100%; text-align: left; background: transparent; border: none; color: var(--text);
-      padding: 9px 12px; border-radius: 8px; font-size: 13.5px; cursor: pointer;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .cat-item:hover, .cat-item.active { background: rgba(34, 197, 94, 0.14); color: var(--tag-text); font-weight: 600; }
 
-    /* Grid de produtos */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+    .profile p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.5;
     }
-    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .media { position: relative; background: #1c2029; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .media img { width: 100%; aspect-ratio: 4/3; object-fit: contain; padding: 8px; display: block; }
-    .badge {
-      position: absolute; top: 10px; left: 10px; background: var(--tag-bg); color: var(--tag-text);
-      border: 1px solid rgba(34, 197, 94, 0.35); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
-    }
-    .body { padding: 15px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .meta { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
-    .title { margin: 0; font-size: 16px; line-height: 1.3; color: var(--text); }
-    .verdict { margin: 0; color: #d1d5db; font-size: 13.5px; line-height: 1.4; }
-    .specs { margin: 2px 0 0; padding-left: 16px; color: var(--muted); font-size: 12.5px; display: grid; gap: 3px; }
-    .trust { margin-top: auto; padding-top: 8px; font-size: 11.5px; color: var(--muted); border-top: 1px solid rgba(255,255,255,.06); }
-    .cta {
-      display: block; text-align: center; text-decoration: none; background: var(--accent);
-      color: #07130b; font-weight: 700; font-size: 14px; padding: 11px; border-radius: 10px; margin-top: 6px;
-    }
-    .empty { grid-column: 1 / -1; background: var(--surface); border: 1px dashed var(--border); border-radius: 14px; padding: 28px; text-align: center; color: var(--muted); }
-    footer { margin-top: 28px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 
-    /* Modal / Aba de Detalhes */
+    .disclosure {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .social-pill:hover {
+      border-color: var(--accent);
+      background: #232a36;
+    }
+
+    .quick-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-link {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .chip-link:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .section-label {
+      margin: 12px 0 8px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .link-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .link-card:hover {
+      border-color: var(--accent);
+      background: var(--surface-2);
+      transform: translateY(-1px);
+    }
+
+    .link-card.primary {
+      background: var(--accent);
+      color: #07130b;
+      border-color: var(--accent);
+    }
+
+    .link-card.primary:hover {
+      background: #16a34a;
+      border-color: #16a34a;
+    }
+
+    .link-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .link-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .link-card.primary .link-icon {
+      background: rgba(7, 19, 11, 0.14);
+      border-color: rgba(7, 19, 11, 0.2);
+      color: #07130b;
+    }
+
+    .link-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .link-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .link-sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .link-card.primary .link-sub {
+      color: #07130b;
+      opacity: 0.85;
+    }
+
+    .link-arrow {
+      font-size: 16px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .footer {
+      margin-top: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
     .modal-backdrop {
-      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-      background: rgba(7, 9, 13, 0.85); backdrop-filter: blur(8px);
-      z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px;
-    }
-    .modal-backdrop.active { display: flex; }
-    .modal-content {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 20px;
-      width: 100%; max-width: 580px; max-height: 85vh; overflow-y: auto;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column;
-      animation: modalIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    @keyframes modalIn {
-      from { transform: translateY(12px) scale(0.97); opacity: 0; }
-      to { transform: translateY(0) scale(1); opacity: 1; }
-    }
-    .modal-header {
-      padding: 16px 20px; border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center;
-      position: sticky; top: 0; background: var(--surface-2); z-index: 10;
-    }
-    .modal-title { margin: 0; font-size: 16px; font-weight: 700; color: var(--text); max-width: 85%; }
-    .close-modal {
-      background: var(--surface); border: 1px solid var(--border); color: var(--text);
-      border-radius: 50%; width: 32px; height: 32px; font-size: 18px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .close-modal:hover { background: var(--border); }
-    .modal-body { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
-    .modal-img-wrap {
-      background: #1c2029; border-radius: 12px; display: flex; align-items: center;
-      justify-content: center; padding: 12px; border: 1px solid var(--border);
-    }
-    .modal-img-wrap img { max-width: 100%; max-height: 200px; object-fit: contain; }
-    .modal-section-title { font-size: 13.5px; font-weight: 700; color: var(--tag-text); margin: 0 0 6px 0; text-transform: uppercase; letter-spacing: 0.5px; }
-    .modal-desc { margin: 0; font-size: 13.5px; line-height: 1.5; color: #d1d5db; }
-    .modal-specs-list { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--text); display: grid; gap: 6px; }
-    .modal-tech-table {
-      width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 4px;
-      border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
-    }
-    .modal-tech-table tr { border-bottom: 1px solid var(--border); }
-    .modal-tech-table tr:last-child { border-bottom: none; }
-    .modal-tech-table td { padding: 8px 12px; }
-    .modal-tech-table td:first-child { font-weight: 600; color: var(--muted); width: 40%; background: rgba(255,255,255,0.02); }
-    .modal-tech-table td:last-child { color: var(--text); }
-    .modal-footer {
-      padding: 16px 20px; border-top: 1px solid var(--border);
-      position: sticky; bottom: 0; background: var(--surface-2); z-index: 10;
-    }
-    .modal-cta {
-      display: block; width: 100%; text-align: center; text-decoration: none;
-      background: var(--accent); color: #07130b; font-weight: 700; font-size: 15px;
-      padding: 13px; border-radius: 10px;
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 9, 13, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
 
-    @media (max-width: 640px) {
-      .search-box.open { position: fixed; left: 12px; right: 12px; top: 13px; width: auto; z-index: 120; background: var(--surface-2); }
-      .grid { grid-template-columns: 1fr; }
-      .cat-dropdown, .cat-trigger { width: 100%; justify-content: space-between; }
-      .cat-menu { width: 100%; }
-      .modal-content { max-height: 90vh; }
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 480px;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .close-modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      font-size: 16px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-body {
+      padding: 20px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #d1d5db;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-body p {
+      margin: 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
-  <nav class="topbar" aria-label="Navegação principal">
-    <div class="topbar-inner">
-      <a class="brand" href="#top">
-        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <rect width="36" height="36" rx="10" fill="#16261d" stroke="#22c55e" stroke-opacity="0.5" />
+  <main class="container">
+    <section class="profile" aria-label="Perfil">
+      <div class="avatar" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
           <path d="M10 13h16M13 18h10M15 23h6" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round" />
           <circle cx="26" cy="24" r="3.5" fill="#86efac" />
         </svg>
-        <span>Tech &amp; Achados</span>
-      </a>
-
-      <div class="search-box" id="searchBox">
-        <button class="search-btn" id="searchBtn" type="button" aria-label="Buscar produto">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <circle cx="11" cy="11" r="7" />
-            <line x1="21" y1="21" x2="16.65" y2="16.65" stroke-linecap="round" />
-          </svg>
-        </button>
-        <input class="search-input" id="searchInput" type="search" placeholder="Buscar produto..." aria-label="Digite o nome do produto" />
-        <button class="clear-btn" id="clearSearch" type="button" aria-label="Limpar busca">✕</button>
       </div>
-    </div>
-  </nav>
-
-  <div class="wrap" id="top">
-    <header>
-      <h1>Curadoria Tech &amp; Achados</h1>
-      <p>Seleção objetiva para quem vem do Instagram/TikTok. Como associado da Amazon e parceiro de outras lojas, posso receber comissão sem custo extra para você.</p>
-    </header>
-
-    <section class="products-section" id="produtos" aria-label="Seção de produtos">
-      <div class="section-bar">
-        <h2 class="section-title">Produtos</h2>
-        <div class="cat-dropdown" id="catDropdown">
-          <button class="cat-trigger" id="catTrigger" type="button" aria-expanded="false">
-            <span id="catLabel">Categorias: Todos</span>
-            <span aria-hidden="true">▾</span>
-          </button>
-          <div class="cat-menu" id="catMenu" role="menu"></div>
-        </div>
-      </div>
-      <div class="grid" id="grid"></div>
+      <h1 id="profileTitle"></h1>
+      <p id="profileBio"></p>
+      <span class="disclosure" id="profileDisclosure"></span>
+      <div class="social-row" id="socialRow"></div>
     </section>
 
-    <footer>
-      Como associado da Amazon, ganho com compras qualificadas. Preços, cupons, frete e estoque são definidos e atualizados diretamente na loja parceira.
-    </footer>
-  </div>
+    <nav class="quick-filters" id="quickFilters" aria-label="Atalhos de categoria"></nav>
 
-  <!-- Modal de Detalhes do Produto -->
-  <div class="modal-backdrop" id="productModal" role="dialog" aria-modal="true">
+    <div id="sectionsContainer"></div>
+
+    <footer class="footer" id="footerNote"></footer>
+  </main>
+
+  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
     <div class="modal-content">
       <div class="modal-header">
-        <h2 class="modal-title" id="modalTitle"></h2>
-        <button class="close-modal" id="closeModal" aria-label="Fechar">✕</button>
+        <h2 class="modal-title" id="infoModalTitle"></h2>
+        <button class="close-modal" id="closeModal" type="button" aria-label="Fechar">✕</button>
       </div>
-      <div class="modal-body" id="modalBody"></div>
-      <div class="modal-footer">
-        <a class="modal-cta" id="modalCta" href="#" target="_blank" rel="nofollow sponsored noopener">Ver na loja</a>
-      </div>
+      <div class="modal-body" id="infoModalBody"></div>
     </div>
   </div>
 
-  <script>
-    const CATEGORIAS_BASE = ["Todos", "Tecnologia", "Setup", "Casa e Móveis", "Eletrodomésticos", "Esportes e Fitness"];
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    const PRODUTOS = [
+  <script>
+    const PERFIL = {
+      titulo: "Curadoria Tech & Achados",
+      bio: "Vitrine e atalhos para produtos selecionados com especificações técnicas.",
+      aviso: "Links de afiliado da Amazon — sem custo extra",
+      rodape: "Como associado da Amazon, ganho com compras qualificadas. Preços, estoque e condições são definidos na loja parceira."
+    };
+
+    const REDES_SOCIAIS = [
+      { label: "Instagram", url: "#PREENCHER_INSTAGRAM" },
+      { label: "TikTok", url: "#PREENCHER_TIKTOK" }
+    ];
+
+    const ATALHOS_VITRINE = [
+      { label: "Áudio", url: "./vitrine.html?cat=Audio" },
+      { label: "Wearables", url: "./vitrine.html?cat=Wearables" },
+      { label: "Proteção Elétrica", url: "./vitrine.html?cat=Protecao" }
+    ];
+
+    const ICONES_SVG = {
+      grid: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+      info: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 10v6"/><circle cx="12" cy="7" r="1" fill="currentColor" stroke="none"/></svg>',
+      faq: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>',
+      speaker: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="14" r="3.5"/><circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none"/></svg>',
+      buds: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="16" rx="4"/><path d="M5 12h14"/></svg>',
+      watch: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="6" width="10" height="12" rx="2.5"/><path d="M9.5 6V3h5v3M9.5 18v3h5v-3"/></svg>',
+      surge: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 5 13h6l-1 9 9-11h-6l0-9Z"/></svg>',
+      copy: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'
+    };
+
+    const SECOES_LINKS = [
       {
-        id: "i2go-soundgo",
-        nome: "Caixa de Som Bluetooth Essential Sound Go i2GO 10W RMS",
-        categoria: "Tecnologia",
-        loja: "Amazon",
-        seloFactual: "10W RMS · IPX4",
-        badge: "Melhor custo-benefício",
-        veredito: "Garante uma experiência sonora intensa com graves potentes de 45mm e bateria para até 8h.",
-        specs: [
-          "Bateria de até 8h (volume médio)",
-          "Resistência à água IPX4 (respingos, não mergulhar)",
-          "Conexão Bluetooth 5.0 + tecnologia TWS",
-          "Entradas: Micro-SD, USB (Pen Drive) e Auxiliar 3,5mm",
-          "Homologado pela ANATEL (161772211609)"
-        ],
-        detalhesTecnicos: [
-          ["Marca", "i2GO"],
-          ["Modelo", "PROOTH008 (i2GO PRO)"],
-          ["Potência", "10W (2 x 5W)"],
-          ["Drivers", "45mm"],
-          ["Bateria", "1200mAh"],
-          ["Certificação", "IPX4 (Resistente a respingos)"],
-          ["Itens Inclusos", "1 Caixa de Som, Cabo Micro-USB, Manual"],
-          ["Garantia", "1 ano contra defeitos de fabricação (i2GO)"]
-        ],
-        descricaoLonga: "A Caixa de Som Bluetooth Essential Sound Go i2GO possui 10W de potência RMS e alto-falantes potentes com drivers de 45mm, que garantem graves poderosos e dinâmicos com som nítido. Possui conexão Bluetooth 5.0, entrada para cartão Micro-SD, USB e cabo auxiliar 3,5mm, além de comandos de voz para assistente e tecnologia TWS para parear com outras caixas i2GO compatíveis.",
-        risco: "Garantia i2GO de 1 ano contra defeitos de fabricação com nota fiscal.",
-        foto: "https://images-na.ssl-images-amazon.com/images/I/71u9S9iAptL._AC_SL1500_.jpg",
-        url: "https://link.amazon/B06Dym2g1"
+        titulo: "Principal",
+        aleatorio: false,
+        limiteExibicao: null,
+        itens: [
+          {
+            label: "Vitrine completa",
+            subtitulo: "Abrir catálogo com filtros e especificações",
+            tipo: "interno",
+            url: "./vitrine.html",
+            icone: "grid",
+            destaque: true
+          },
+          {
+            label: "Sobre a loja",
+            subtitulo: "Como funciona a curadoria e transparência",
+            tipo: "modal",
+            icone: "info",
+            modalTitulo: "Sobre a Curadoria Tech & Achados",
+            modalParagrafos: [
+              "A Curadoria Tech & Achados reúne produtos selecionados com foco em especificações técnicas objetivas.",
+              "Os links desta página e da vitrine direcionam para lojas parceiras, como a Amazon. Como associado, posso receber comissão por compras qualificadas, sem custo extra para você.",
+              "Preços, frete, estoque e garantia são definidos e atualizados diretamente na loja parceira."
+            ],
+            destaque: false
+          },
+          {
+            label: "Perguntas frequentes (FAQ)",
+            subtitulo: "Preço, garantia, frete e links de afiliado",
+            tipo: "modal",
+            icone: "faq",
+            modalTitulo: "Perguntas frequentes",
+            modalParagrafos: [
+              "O preço muda? Sim. Os valores e promoções são controlados diretamente pela loja parceira no momento da compra.",
+              "A garantia é com quem? Em compras na Amazon, prazos e políticas de troca/garantia seguem o anúncio e o fabricante (quando aplicável).",
+              "Pago a mais pelo link? Não. A comissão de associado não altera o valor final para você."
+            ],
+            destaque: false
+          }
+        ]
       },
       {
-        id: "fone-kd780",
-        nome: "Fone de Ouvido Bluetooth Sem Fio TWS KD-780 com Estojo",
-        categoria: "Tecnologia",
-        loja: "Amazon",
-        seloFactual: "Bluetooth 5.4 · USB-C",
-        badge: "Achado da semana",
-        veredito: "Fone de ouvido intra-auricular Bluetooth 5.4 sem fio com microfone embutido e estojo de recarga.",
-        specs: [
-          "Bluetooth 5.4 estável e eficiente",
-          "Bateria do fone: até 4h de reprodução contínua",
-          "Estojo de carregamento de 250mAh (via USB-C)",
-          "Controles por toque (touch control)",
-          "Microfone integrado para chamadas"
-        ],
-        detalhesTecnicos: [
-          ["Marca", "Genérico"],
-          ["Modelo", "KD-780 (TWS)"],
-          ["Conectividade", "Bluetooth 5.4 (Alcance até 10m)"],
-          ["Estojo", "250mAh (Entrada USB-C)"],
-          ["Bateria Fone", "25mAh cada auricular (~4h de uso)"],
-          ["Impedância", "32 Ohms"],
-          ["Controle", "Por toque (Touch)"],
-          ["Garantia", "15 dias conforme anúncio"]
-        ],
-        descricaoLonga: "Fone de ouvido totalmente sem fio TWS KD-780 com conectividade Bluetooth 5.4 estável. Design intra-auricular ergonômico, áudio estéreo de alta fidelidade e isolamento passivo de ruído. Estojo de transporte compacto com bateria de 250mAh e carregamento via cabo USB Tipo-C incluído.",
-        risco: "Garantia de 15 dias; verifique avaliações e termos do vendedor na Amazon.",
-        foto: "https://images-na.ssl-images-amazon.com/images/I/51-2QnU6xWL._AC_SL1000_.jpg",
-        url: "https://link.amazon/B0iJsT5sL"
+        titulo: "Produtos em destaque (rotativos)",
+        aleatorio: true,
+        limiteExibicao: 3,
+        itens: [
+          {
+            label: "Caixa de Som i2GO Sound Go (10W RMS)",
+            subtitulo: "Amazon · IPX4 · Bluetooth 5.0",
+            tipo: "externo",
+            url: "https://link.amazon/B06Dym2g1",
+            icone: "speaker",
+            destaque: false
+          },
+          {
+            label: "Fone TWS KD-780",
+            subtitulo: "Amazon · Bluetooth 5.4 · USB-C",
+            tipo: "externo",
+            url: "https://link.amazon/B0iJsT5sL",
+            icone: "buds",
+            destaque: false
+          },
+          {
+            label: "Smartwatch Samsung Galaxy Fit3",
+            subtitulo: "Amazon · 5ATM / IP68 · Até 13 dias",
+            tipo: "externo",
+            url: "https://link.amazon/B04rusJBc",
+            icone: "watch",
+            destaque: false
+          },
+          {
+            label: "Filtro de Linha / DPS iCLAMPER Energia 5",
+            subtitulo: "Amazon · 5 tomadas · 10A · Bivolt",
+            tipo: "externo",
+            url: "https://link.amazon/B0guduw9o",
+            icone: "surge",
+            destaque: false
+          }
+        ]
+      },
+      {
+        titulo: "Utilitários",
+        aleatorio: false,
+        limiteExibicao: null,
+        itens: [
+          {
+            label: "Copiar link desta página",
+            subtitulo: "Copiar URL para compartilhar",
+            tipo: "copiar",
+            url: "https://curadoriatechachados.github.io/vitrine-produtos/",
+            icone: "copy",
+            destaque: false
+          }
+        ]
       }
     ];
 
-    const escapeHtml = (v) => String(v ?? "")
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-
-    const categorias = [...new Set([...CATEGORIAS_BASE, ...PRODUTOS.map(p => p.categoria)])];
-    let categoriaAtiva = "Todos";
-    let termoBusca = "";
-
-    const searchBox = document.getElementById("searchBox");
-    const searchBtn = document.getElementById("searchBtn");
-    const searchInput = document.getElementById("searchInput");
-    const clearSearch = document.getElementById("clearSearch");
-    const catDropdown = document.getElementById("catDropdown");
-    const catTrigger = document.getElementById("catTrigger");
-    const catMenu = document.getElementById("catMenu");
-    const catLabel = document.getElementById("catLabel");
-    const gridEl = document.getElementById("grid");
-
-    const modal = document.getElementById("productModal");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalBody = document.getElementById("modalBody");
-    const modalCta = document.getElementById("modalCta");
-    const closeModal = document.getElementById("closeModal");
-
-    searchBtn.addEventListener("click", () => {
-      searchBox.classList.add("open");
-      setTimeout(() => searchInput.focus(), 40);
-    });
-
-    searchInput.addEventListener("input", (e) => {
-      termoBusca = e.target.value.trim().toLowerCase();
-      searchBox.classList.toggle("has-value", termoBusca.length > 0);
-      renderGrid();
-    });
-
-    clearSearch.addEventListener("click", () => {
-      searchInput.value = "";
-      termoBusca = "";
-      searchBox.classList.remove("has-value");
-      searchInput.focus();
-      renderGrid();
-    });
-
-    catTrigger.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const isOpen = catDropdown.classList.toggle("open");
-      catTrigger.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!catDropdown.contains(e.target)) {
-        catDropdown.classList.remove("open");
-        catTrigger.setAttribute("aria-expanded", "false");
+    function embaralhar(lista) {
+      const copia = [...lista];
+      for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
       }
-      if (!searchBox.contains(e.target) && !termoBusca) {
-        searchBox.classList.remove("open");
+      return copia;
+    }
+
+    const socialRow = document.getElementById("socialRow");
+    const quickFilters = document.getElementById("quickFilters");
+    const sectionsContainer = document.getElementById("sectionsContainer");
+    const toast = document.getElementById("toast");
+    const modal = document.getElementById("infoModal");
+    const modalTitle = document.getElementById("infoModalTitle");
+    const modalBody = document.getElementById("infoModalBody");
+    const closeModalBtn = document.getElementById("closeModal");
+
+    document.getElementById("profileTitle").textContent = PERFIL.titulo;
+    document.getElementById("profileBio").textContent = PERFIL.bio;
+    document.getElementById("profileDisclosure").textContent = PERFIL.aviso;
+    document.getElementById("footerNote").textContent = PERFIL.rodape;
+
+    REDES_SOCIAIS.forEach((rede) => {
+      const a = document.createElement("a");
+      a.className = "social-pill";
+      a.href = rede.url;
+      a.textContent = rede.label;
+      if (!rede.url.startsWith("#")) {
+        a.target = "_blank";
+        a.rel = "noopener";
       }
+      socialRow.appendChild(a);
     });
 
-    function abrirModal(p) {
-      modalTitle.textContent = p.nome;
-      modalCta.href = p.url;
+    ATALHOS_VITRINE.forEach((atalho) => {
+      const a = document.createElement("a");
+      a.className = "chip-link";
+      a.href = atalho.url;
+      a.textContent = atalho.label;
+      quickFilters.appendChild(a);
+    });
 
-      const specsLi = p.specs.map(s => `<li>${escapeHtml(s)}</li>`).join("");
-      const tableRows = p.detalhesTecnicos.map(([k, v]) => `
-        <tr>
-          <td>${escapeHtml(k)}</td>
-          <td>${escapeHtml(v)}</td>
-        </tr>
-      `).join("");
+    let toastTimer = null;
+    function mostrarToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+    }
 
-      modalBody.innerHTML = `
-        <div class="modal-img-wrap">
-          <img src="${escapeHtml(p.foto)}" alt="${escapeHtml(p.nome)}" />
-        </div>
-        <div>
-          <h4 class="modal-section-title">Sobre o produto</h4>
-          <p class="modal-desc">${escapeHtml(p.descricaoLonga)}</p>
-        </div>
-        <div>
-          <h4 class="modal-section-title">Principais Características</h4>
-          <ul class="modal-specs-list">${specsLi}</ul>
-        </div>
-        <div>
-          <h4 class="modal-section-title">Especificações Técnicas</h4>
-          <table class="modal-tech-table">${tableRows}</table>
-        </div>
-        <div style="font-size: 11.5px; color: var(--muted); margin-top: 4px;">
-          <strong>Nota:</strong> ${escapeHtml(p.risco)}
-        </div>
-      `;
-
+    function abrirModal(titulo, paragrafos) {
+      modalTitle.textContent = titulo;
+      modalBody.innerHTML = "";
+      paragrafos.forEach((texto) => {
+        const p = document.createElement("p");
+        p.textContent = texto;
+        modalBody.appendChild(p);
+      });
       modal.classList.add("active");
       document.body.style.overflow = "hidden";
     }
@@ -404,7 +567,7 @@
       document.body.style.overflow = "";
     }
 
-    closeModal.addEventListener("click", fecharModal);
+    closeModalBtn.addEventListener("click", fecharModal);
     modal.addEventListener("click", (e) => {
       if (e.target === modal) fecharModal();
     });
@@ -412,67 +575,69 @@
       if (e.key === "Escape" && modal.classList.contains("active")) fecharModal();
     });
 
-    function renderCategorias() {
-      catLabel.textContent = `Categorias: ${categoriaAtiva}`;
-      catMenu.innerHTML = "";
-      categorias.forEach(cat => {
-        const count = cat === "Todos" ? PRODUTOS.length : PRODUTOS.filter(p => p.categoria === cat).length;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.setAttribute("role", "menuitem");
-        btn.className = `cat-item ${cat === categoriaAtiva ? "active" : ""}`;
-        btn.innerHTML = `<span>${escapeHtml(cat)}</span><span>${count}</span>`;
-        btn.addEventListener("click", () => {
-          categoriaAtiva = cat;
-          catDropdown.classList.remove("open");
-          catTrigger.setAttribute("aria-expanded", "false");
-          renderCategorias();
-          renderGrid();
-        });
-        catMenu.appendChild(btn);
-      });
-    }
+    SECOES_LINKS.forEach((secao) => {
+      const label = document.createElement("h2");
+      label.className = "section-label";
+      label.textContent = secao.titulo;
 
-    function renderGrid() {
-      const filtrados = PRODUTOS.filter(p => {
-        const matchCat = categoriaAtiva === "Todos" || p.categoria === categoriaAtiva;
-        const alvo = `${p.nome} ${p.categoria} ${p.loja} ${p.veredito} ${p.specs.join(" ")}`.toLowerCase();
-        return matchCat && (!termoBusca || alvo.includes(termoBusca));
-      });
+      const list = document.createElement("div");
+      list.className = "links-list";
 
-      if (!filtrados.length) {
-        gridEl.innerHTML = `<div class="empty">Nenhum produto encontrado para o filtro ou busca atual.</div>`;
-        return;
+      let itensParaExibir = secao.aleatorio ? embaralhar(secao.itens) : secao.itens;
+      if (typeof secao.limiteExibicao === "number") {
+        itensParaExibir = itensParaExibir.slice(0, secao.limiteExibicao);
       }
 
-      gridEl.innerHTML = "";
-      filtrados.forEach(p => {
-        const article = document.createElement("article");
-        article.className = "card";
-        article.innerHTML = `
-          <div class="media">
-            <img src="${escapeHtml(p.foto)}" alt="${escapeHtml(p.nome)}" loading="lazy" />
-            ${p.badge ? `<span class="badge">${escapeHtml(p.badge)}</span>` : ""}
-          </div>
-          <div class="body">
-            <div class="meta">
-              <span>${escapeHtml(p.categoria)} · ${escapeHtml(p.loja)}</span>
-              <span>${escapeHtml(p.seloFactual)}</span>
-            </div>
-            <h3 class="title">${escapeHtml(p.nome)}</h3>
-            <p class="verdict">${escapeHtml(p.veredito)}</p>
-            <ul class="specs">${p.specs.slice(0, 3).map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
-            <div class="trust">${escapeHtml(p.risco)}</div>
-            <a class="cta" href="${escapeHtml(p.url)}" target="_blank" rel="nofollow sponsored noopener" onclick="event.stopPropagation();">Ver na loja</a>
-          </div>
-        `;
-        article.addEventListener("click", () => abrirModal(p));
-        gridEl.appendChild(article);
-      });
-    }
+      itensParaExibir.forEach((item) => {
+        const isButton = item.tipo === "modal" || item.tipo === "copiar";
+        const el = document.createElement(isButton ? "button" : "a");
+        el.className = `link-card${item.destaque ? " primary" : ""}`;
 
-    renderCategorias();
-    renderGrid();
+        let iconeSeta = "↗";
+        if (item.tipo === "interno") {
+          el.href = item.url;
+          iconeSeta = "→";
+        } else if (item.tipo === "externo") {
+          el.href = item.url;
+          el.target = "_blank";
+          el.rel = "nofollow sponsored noopener";
+        } else if (item.tipo === "modal") {
+          el.type = "button";
+          el.addEventListener("click", () => abrirModal(item.modalTitulo, item.modalParagrafos));
+          iconeSeta = "i";
+        } else if (item.tipo === "copiar") {
+          el.type = "button";
+          el.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(item.url);
+              mostrarToast("Link copiado");
+            } catch {
+              mostrarToast("Não foi possível copiar");
+            }
+          });
+          iconeSeta = "⧉";
+        }
+
+        const svgMarkup = ICONES_SVG[item.icone] || ICONES_SVG.info;
+        el.innerHTML = `
+          <span class="link-left">
+            <span class="link-icon" aria-hidden="true">${svgMarkup}</span>
+            <span class="link-info">
+              <span class="link-title"></span>
+              <span class="link-sub"></span>
+            </span>
+          </span>
+          <span class="link-arrow" aria-hidden="true">${iconeSeta}</span>
+        `;
+
+        el.querySelector(".link-title").textContent = item.label;
+        el.querySelector(".link-sub").textContent = item.subtitulo;
+        list.appendChild(el);
+      });
+
+      sectionsContainer.appendChild(label);
+      sectionsContainer.appendChild(list);
+    });
   </script>
 </body>
 </html>
