@@ -77,10 +77,12 @@
       background: var(--tag-bg);
       color: var(--tag-text);
       border: 1px solid rgba(34, 197, 94, 0.35);
-      border-radius: 999px;
-      padding: 5px 12px;
+      border-radius: 14px;
+      padding: 8px 14px;
       font-size: 11.5px;
       font-weight: 600;
+      line-height: 1.45;
+      max-width: 480px;
     }
 
     .social-row {
@@ -372,11 +374,13 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+    const TRANSPARENCIA_MULTI = "Como associado da Amazon e afiliado do Mercado Livre, Shopee e outras lojas parceiras, posso receber comissão por compras qualificadas, sem custo extra para você. Preços, frete, estoque e garantia são definidos diretamente em cada loja.";
+
     const PERFIL = {
       titulo: "Curadoria Tech & Achados",
       bio: "Vitrine e atalhos para produtos selecionados com especificações técnicas.",
-      aviso: "Links de afiliado da Amazon — sem custo extra",
-      rodape: "Como associado da Amazon, ganho com compras qualificadas. Preços, estoque e condições são definidos na loja parceira."
+      aviso: TRANSPARENCIA_MULTI,
+      rodape: TRANSPARENCIA_MULTI
     };
 
     const REDES_SOCIAIS = [
@@ -387,7 +391,7 @@
     const ATALHOS_VITRINE = [
       { label: "Áudio", url: "./vitrine.html?cat=Audio" },
       { label: "Wearables", url: "./vitrine.html?cat=Wearables" },
-      { label: "Proteção Elétrica", url: "./vitrine.html?cat=Protecao" }
+      { label: "Proteção Elétrica", url: "./vitrine.html?cat=Protecao%20Eletrica" }
     ];
 
     const ICONES_SVG = {
@@ -409,7 +413,7 @@
         itens: [
           {
             label: "Vitrine completa",
-            subtitulo: "Abrir catálogo com filtros e especificações",
+            subtitulo: "Abrir catálogo com filtros por categoria e loja",
             tipo: "interno",
             url: "./vitrine.html",
             icone: "grid",
@@ -423,8 +427,7 @@
             modalTitulo: "Sobre a Curadoria Tech & Achados",
             modalParagrafos: [
               "A Curadoria Tech & Achados reúne produtos selecionados com foco em especificações técnicas objetivas.",
-              "Os links desta página e da vitrine direcionam para lojas parceiras, como a Amazon. Como associado, posso receber comissão por compras qualificadas, sem custo extra para você.",
-              "Preços, frete, estoque e garantia são definidos e atualizados diretamente na loja parceira."
+              TRANSPARENCIA_MULTI
             ],
             destaque: false
           },
@@ -436,8 +439,8 @@
             modalTitulo: "Perguntas frequentes",
             modalParagrafos: [
               "O preço muda? Sim. Os valores e promoções são controlados diretamente pela loja parceira no momento da compra.",
-              "A garantia é com quem? Em compras na Amazon, prazos e políticas de troca/garantia seguem o anúncio e o fabricante (quando aplicável).",
-              "Pago a mais pelo link? Não. A comissão de associado não altera o valor final para você."
+              "A garantia é com quem? Prazos e políticas de troca/garantia seguem o anúncio e o fabricante (quando aplicável).",
+              "Pago a mais pelo link? Não. A comissão de afiliado não altera o valor final para você."
             ],
             destaque: false
           }

@@ -66,38 +66,38 @@
     .wrap { max-width: 1060px; margin: 0 auto; padding: 22px 18px 36px; }
     header { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
     header h1 { margin: 0; font-size: clamp(22px, 4vw, 30px); }
-    header p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+    header p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
 
     .products-section { scroll-margin-top: calc(var(--nav-h) + 16px); }
     .section-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
     .section-title { margin: 0; font-size: 18px; }
 
     .filter-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .cat-dropdown { position: relative; display: inline-block; }
-    .cat-trigger {
+    .dropdown { position: relative; display: inline-block; }
+    .dd-trigger {
       display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px;
       border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
       color: var(--text); font-size: 13.5px; font-weight: 600; cursor: pointer;
     }
-    .reset-cat-btn {
+    .reset-btn {
       padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(34, 197, 94, 0.35);
       background: var(--tag-bg); color: var(--tag-text); font-size: 12.5px; font-weight: 600;
       cursor: pointer; display: none;
     }
-    .reset-cat-btn.visible { display: inline-block; }
+    .reset-btn.visible { display: inline-block; }
 
-    .cat-menu {
-      position: absolute; top: calc(100% + 8px); right: 0; min-width: 230px;
+    .dd-menu {
+      position: absolute; top: calc(100% + 8px); right: 0; min-width: 220px;
       background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
       padding: 6px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45); display: none; z-index: 50;
     }
-    .cat-dropdown.open .cat-menu { display: block; }
-    .cat-item {
+    .dropdown.open .dd-menu { display: block; }
+    .dd-item {
       width: 100%; text-align: left; background: transparent; border: none; color: var(--text);
       padding: 9px 12px; border-radius: 8px; font-size: 13.5px; cursor: pointer;
       display: flex; justify-content: space-between; align-items: center;
     }
-    .cat-item:hover, .cat-item.active { background: rgba(34, 197, 94, 0.14); color: var(--tag-text); font-weight: 600; }
+    .dd-item:hover, .dd-item.active { background: rgba(34, 197, 94, 0.14); color: var(--tag-text); font-weight: 600; }
 
     /* Grid de produtos */
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
@@ -192,8 +192,8 @@
     @media (max-width: 640px) {
       .search-box.open { position: fixed; left: 12px; right: 12px; top: 13px; width: auto; z-index: 120; background: var(--surface-2); }
       .grid { grid-template-columns: 1fr; }
-      .filter-controls, .cat-dropdown, .cat-trigger { width: 100%; justify-content: space-between; }
-      .cat-menu { left: 0; right: auto; width: 100%; }
+      .filter-controls, .dropdown, .dd-trigger { width: 100%; justify-content: space-between; }
+      .dd-menu { left: 0; right: auto; width: 100%; }
       .modal-content { max-height: 90vh; }
     }
   </style>
@@ -229,29 +229,36 @@
   <div class="wrap" id="top">
     <header>
       <h1>Curadoria Tech &amp; Achados</h1>
-      <p>Seleção objetiva para quem vem do Instagram/TikTok. Como associado da Amazon e parceiro de outras lojas, posso receber comissão sem custo extra para você.</p>
+      <p id="headerDisclosure"></p>
     </header>
 
     <section class="products-section" id="produtos" aria-label="Seção de produtos">
       <div class="section-bar">
         <h2 class="section-title">Produtos</h2>
         <div class="filter-controls">
-          <button class="reset-cat-btn" id="resetCatBtn" type="button">Ver todos</button>
-          <div class="cat-dropdown" id="catDropdown">
-            <button class="cat-trigger" id="catTrigger" type="button" aria-expanded="false">
+          <button class="reset-btn" id="resetFiltersBtn" type="button">Limpar filtros</button>
+
+          <div class="dropdown" id="catDropdown">
+            <button class="dd-trigger" id="catTrigger" type="button" aria-expanded="false">
               <span id="catLabel">Categorias: Todos</span>
               <span aria-hidden="true">▾</span>
             </button>
-            <div class="cat-menu" id="catMenu" role="menu"></div>
+            <div class="dd-menu" id="catMenu" role="menu"></div>
+          </div>
+
+          <div class="dropdown" id="storeDropdown">
+            <button class="dd-trigger" id="storeTrigger" type="button" aria-expanded="false">
+              <span id="storeLabel">Loja: Todas</span>
+              <span aria-hidden="true">▾</span>
+            </button>
+            <div class="dd-menu" id="storeMenu" role="menu"></div>
           </div>
         </div>
       </div>
       <div class="grid" id="grid"></div>
     </section>
 
-    <footer>
-      Como associado da Amazon, ganho com compras qualificadas. Preços, cupons, frete e estoque são definidos e atualizados diretamente na loja parceira.
-    </footer>
+    <footer id="footerDisclosure"></footer>
   </div>
 
   <!-- Modal de Detalhes do Produto -->
@@ -269,6 +276,10 @@
   </div>
 
   <script>
+    const TRANSPARENCIA_MULTI = "Como associado da Amazon e afiliado do Mercado Livre, Shopee e outras lojas parceiras, posso receber comissão por compras qualificadas, sem custo extra para você. Preços, frete, estoque e garantia são definidos diretamente em cada loja.";
+    document.getElementById("headerDisclosure").textContent = TRANSPARENCIA_MULTI;
+    document.getElementById("footerDisclosure").textContent = TRANSPARENCIA_MULTI;
+
     const ICONES_PRODUTO = {
       speaker: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="14" r="3.5"/><circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none"/></svg>',
       buds: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="4" width="14" height="16" rx="4"/><path d="M5 12h14"/></svg>',
@@ -277,6 +288,7 @@
     };
 
     const CATEGORIAS_BASE = ["Todos", "Áudio", "Wearables", "Proteção Elétrica"];
+    const LOJAS_BASE = ["Todas", "Amazon", "Mercado Livre", "Shopee"];
 
     const PRODUTOS = [
       {
@@ -408,30 +420,45 @@
     const normalizarTexto = (v) => String(v ?? "")
       .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 
-    const categorias = [...new Set([...CATEGORIAS_BASE, ...PRODUTOS.map(p => p.categoria)])];
-
-    // Lê ?cat=... vindo do index.html (aceita com ou sem acento, ex.: ?cat=Audio ou ?cat=Áudio)
-    function lerCategoriaDaUrl() {
-      const params = new URLSearchParams(window.location.search);
-      const paramCat = params.get("cat");
-      if (!paramCat) return "Todos";
-      const alvo = normalizarTexto(paramCat);
-      const encontrada = categorias.find(c => normalizarTexto(c) === alvo);
-      return encontrada || "Todos";
+    function textoBotaoLoja(loja) {
+      const nome = String(loja || "loja").trim();
+      if (normalizarTexto(nome) === "mercado livre") return "Ver no Mercado Livre";
+      if (normalizarTexto(nome) === "shopee") return "Ver na Shopee";
+      if (normalizarTexto(nome) === "amazon") return "Ver na Amazon";
+      return `Ver na ${nome}`;
     }
 
-    let categoriaAtiva = lerCategoriaDaUrl();
+    const categorias = [...new Set([...CATEGORIAS_BASE, ...PRODUTOS.map(p => p.categoria)])];
+    const lojas = [...new Set([...LOJAS_BASE, ...PRODUTOS.map(p => p.loja)])];
+
+    function lerParametroDaUrl(chave, listaOpcoes, padrao) {
+      const params = new URLSearchParams(window.location.search);
+      const valor = params.get(chave);
+      if (!valor) return padrao;
+      const alvo = normalizarTexto(valor);
+      return listaOpcoes.find(op => normalizarTexto(op) === alvo) || padrao;
+    }
+
+    let categoriaAtiva = lerParametroDaUrl("cat", categorias, "Todos");
+    let lojaAtiva = lerParametroDaUrl("loja", lojas, "Todas");
     let termoBusca = "";
 
     const searchBox = document.getElementById("searchBox");
     const searchBtn = document.getElementById("searchBtn");
     const searchInput = document.getElementById("searchInput");
     const clearSearch = document.getElementById("clearSearch");
+
     const catDropdown = document.getElementById("catDropdown");
     const catTrigger = document.getElementById("catTrigger");
     const catMenu = document.getElementById("catMenu");
     const catLabel = document.getElementById("catLabel");
-    const resetCatBtn = document.getElementById("resetCatBtn");
+
+    const storeDropdown = document.getElementById("storeDropdown");
+    const storeTrigger = document.getElementById("storeTrigger");
+    const storeMenu = document.getElementById("storeMenu");
+    const storeLabel = document.getElementById("storeLabel");
+
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
     const gridEl = document.getElementById("grid");
 
     const modal = document.getElementById("productModal");
@@ -459,23 +486,44 @@
       renderGrid();
     });
 
-    resetCatBtn.addEventListener("click", () => {
-      categoriaAtiva = "Todos";
-      window.history.replaceState({}, "", "./vitrine.html");
-      renderCategorias();
-      renderGrid();
-    });
+    function fecharDropdowns() {
+      catDropdown.classList.remove("open");
+      catTrigger.setAttribute("aria-expanded", "false");
+      storeDropdown.classList.remove("open");
+      storeTrigger.setAttribute("aria-expanded", "false");
+    }
 
     catTrigger.addEventListener("click", (e) => {
       e.stopPropagation();
-      const isOpen = catDropdown.classList.toggle("open");
-      catTrigger.setAttribute("aria-expanded", String(isOpen));
+      const willOpen = !catDropdown.classList.contains("open");
+      fecharDropdowns();
+      if (willOpen) {
+        catDropdown.classList.add("open");
+        catTrigger.setAttribute("aria-expanded", "true");
+      }
+    });
+
+    storeTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !storeDropdown.classList.contains("open");
+      fecharDropdowns();
+      if (willOpen) {
+        storeDropdown.classList.add("open");
+        storeTrigger.setAttribute("aria-expanded", "true");
+      }
+    });
+
+    resetFiltersBtn.addEventListener("click", () => {
+      categoriaAtiva = "Todos";
+      lojaAtiva = "Todas";
+      window.history.replaceState({}, "", "./vitrine.html");
+      renderFiltros();
+      renderGrid();
     });
 
     document.addEventListener("click", (e) => {
-      if (!catDropdown.contains(e.target)) {
-        catDropdown.classList.remove("open");
-        catTrigger.setAttribute("aria-expanded", "false");
+      if (!catDropdown.contains(e.target) && !storeDropdown.contains(e.target)) {
+        fecharDropdowns();
       }
       if (!searchBox.contains(e.target) && !termoBusca) {
         searchBox.classList.remove("open");
@@ -485,6 +533,7 @@
     function abrirModal(p) {
       modalTitle.textContent = p.nome;
       modalCta.href = p.url;
+      modalCta.textContent = textoBotaoLoja(p.loja);
 
       const specsLi = p.specs.map(s => `<li>${escapeHtml(s)}</li>`).join("");
       const tableRows = p.detalhesTecnicos.map(([k, v]) => `
@@ -499,7 +548,7 @@
       modalBody.innerHTML = `
         <div class="modal-icon-wrap">
           ${svgIcon}
-          <span class="media-caption">${escapeHtml(p.categoria)} · ${escapeHtml(p.seloFactual)}</span>
+          <span class="media-caption">${escapeHtml(p.categoria)} · ${escapeHtml(p.loja)} · ${escapeHtml(p.seloFactual)}</span>
         </div>
         <div>
           <h4 class="modal-section-title">Sobre o produto</h4>
@@ -535,33 +584,52 @@
       if (e.key === "Escape" && modal.classList.contains("active")) fecharModal();
     });
 
-    function renderCategorias() {
+    function renderFiltros() {
       catLabel.textContent = `Categorias: ${categoriaAtiva}`;
-      resetCatBtn.classList.toggle("visible", categoriaAtiva !== "Todos");
+      storeLabel.textContent = `Loja: ${lojaAtiva}`;
+      resetFiltersBtn.classList.toggle("visible", categoriaAtiva !== "Todos" || lojaAtiva !== "Todas");
+
       catMenu.innerHTML = "";
       categorias.forEach(cat => {
         const count = cat === "Todos" ? PRODUTOS.length : PRODUTOS.filter(p => p.categoria === cat).length;
         const btn = document.createElement("button");
         btn.type = "button";
         btn.setAttribute("role", "menuitem");
-        btn.className = `cat-item ${cat === categoriaAtiva ? "active" : ""}`;
+        btn.className = `dd-item ${cat === categoriaAtiva ? "active" : ""}`;
         btn.innerHTML = `<span>${escapeHtml(cat)}</span><span>${count}</span>`;
         btn.addEventListener("click", () => {
           categoriaAtiva = cat;
-          catDropdown.classList.remove("open");
-          catTrigger.setAttribute("aria-expanded", "false");
-          renderCategorias();
+          fecharDropdowns();
+          renderFiltros();
           renderGrid();
         });
         catMenu.appendChild(btn);
+      });
+
+      storeMenu.innerHTML = "";
+      lojas.forEach(loja => {
+        const count = loja === "Todas" ? PRODUTOS.length : PRODUTOS.filter(p => p.loja === loja).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("role", "menuitem");
+        btn.className = `dd-item ${loja === lojaAtiva ? "active" : ""}`;
+        btn.innerHTML = `<span>${escapeHtml(loja)}</span><span>${count}</span>`;
+        btn.addEventListener("click", () => {
+          lojaAtiva = loja;
+          fecharDropdowns();
+          renderFiltros();
+          renderGrid();
+        });
+        storeMenu.appendChild(btn);
       });
     }
 
     function renderGrid() {
       const filtrados = PRODUTOS.filter(p => {
         const matchCat = categoriaAtiva === "Todos" || p.categoria === categoriaAtiva;
+        const matchLoja = lojaAtiva === "Todas" || p.loja === lojaAtiva;
         const alvo = `${p.nome} ${p.categoria} ${p.loja} ${p.veredito} ${p.specs.join(" ")}`.toLowerCase();
-        return matchCat && (!termoBusca || alvo.includes(termoBusca));
+        return matchCat && matchLoja && (!termoBusca || alvo.includes(termoBusca));
       });
 
       if (!filtrados.length) {
@@ -589,7 +657,7 @@
             <p class="verdict">${escapeHtml(p.veredito)}</p>
             <ul class="specs">${p.specs.slice(0, 3).map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
             <div class="trust">${escapeHtml(p.risco)}</div>
-            <a class="cta" href="${escapeHtml(p.url)}" target="_blank" rel="nofollow sponsored noopener" onclick="event.stopPropagation();">Ver na loja</a>
+            <a class="cta" href="${escapeHtml(p.url)}" target="_blank" rel="nofollow sponsored noopener" onclick="event.stopPropagation();">${escapeHtml(textoBotaoLoja(p.loja))}</a>
           </div>
         `;
         article.addEventListener("click", () => abrirModal(p));
@@ -597,7 +665,7 @@
       });
     }
 
-    renderCategorias();
+    renderFiltros();
     renderGrid();
   </script>
 </body>
